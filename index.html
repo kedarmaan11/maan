@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SunnyPark — Kids Playground Games</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo">
+        <span class="logo-icon" aria-hidden="true">🎪</span>
+        <span>SunnyPark</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#games">Play Games</a>
+        <a href="#rules">Playground Rules</a>
+      </nav>
+      <button id="soundToggle" class="sound-btn" type="button" aria-pressed="true">
+        🔊 Sound: ON
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="badge">🌈 Free &amp; Kid-Safe</span>
+          <h1>Welcome to the Ultimate Kids Playground!</h1>
+          <p>
+            Jump, pop, match, and play! Pick a game below and have fun with
+            bright colors, cheerful sounds, and high scores.
+          </p>
+          <a href="#games" class="cta-btn">Start Playing 🎮</a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="floating-card c1">🎈</div>
+          <div class="floating-card c2">🦘</div>
+          <div class="floating-card c3">🎨</div>
+          <div class="floating-card c4">⭐</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="games" class="games-section">
+      <div class="container">
+        <h2 class="section-title">Choose Your Game</h2>
+        <div class="game-tabs" role="tablist" aria-label="Playground Games">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-game="hopscotch">
+            🦘 Hopscotch Hero
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-game="memory">
+            🃏 Memory Match
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-game="balloon">
+            🎈 Balloon Pop
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-game="simon">
+            🎨 Color Simon
+          </button>
+        </div>
+
+        <!-- Game 1: Hopscotch Hero -->
+        <div id="game-hopscotch" class="game-panel active" role="tabpanel">
+          <div class="panel-header">
+            <div>
+              <h3>🦘 Hopscotch Hero</h3>
+              <p>Tap the numbers in order from <strong>1</strong> to <strong>10</strong> as fast as you can!</p>
+            </div>
+            <div class="stats">
+              <span class="stat-pill">Next: <strong id="hopNext">1</strong></span>
+              <span class="stat-pill">Time: <strong id="hopTime">0.0s</strong></span>
+              <span class="stat-pill">Best: <strong id="hopBest">--</strong></span>
+              <button id="hopReset" class="action-btn" type="button">🔄 Restart</button>
+            </div>
+          </div>
+          <div id="hopBoard" class="hop-board" aria-label="Hopscotch board"></div>
+          <p id="hopMsg" class="game-msg" aria-live="polite"></p>
+        </div>
+
+        <!-- Game 2: Memory Match -->
+        <div id="game-memory" class="game-panel" role="tabpanel" hidden>
+          <div class="panel-header">
+            <div>
+              <h3>🃏 Playground Memory Match</h3>
+              <p>Flip two cards to find matching playground &amp; animal friends!</p>
+            </div>
+            <div class="stats">
+              <span class="stat-pill">Moves: <strong id="memMoves">0</strong></span>
+              <span class="stat-pill">Pairs: <strong id="memPairs">0/6</strong></span>
+              <button id="memReset" class="action-btn" type="button">🔄 New Game</button>
+            </div>
+          </div>
+          <div id="memBoard" class="mem-board" aria-label="Memory card grid"></div>
+          <p id="memMsg" class="game-msg" aria-live="polite"></p>
+        </div>
+
+        <!-- Game 3: Balloon Pop -->
+        <div id="game-balloon" class="game-panel" role="tabpanel" hidden>
+          <div class="panel-header">
+            <div>
+              <h3>🎈 Balloon Pop!</h3>
+              <p>Pop as many floating balloons as you can in <strong>30 seconds</strong>!</p>
+            </div>
+            <div class="stats">
+              <span class="stat-pill">Score: <strong id="balScore">0</strong></span>
+              <span class="stat-pill">Time: <strong id="balTime">30s</strong></span>
+              <span class="stat-pill">Best: <strong id="balBest">0</strong></span>
+              <button id="balStart" class="action-btn" type="button">▶ Start Round</button>
+            </div>
+          </div>
+          <div id="balStage" class="bal-stage" aria-label="Balloon popping area">
+            <div class="stage-prompt" id="balPrompt">Press <strong>Start Round</strong> to launch balloons!</div>
+          </div>
+          <p id="balMsg" class="game-msg" aria-live="polite"></p>
+        </div>
+
+        <!-- Game 4: Color Simon -->
+        <div id="game-simon" class="game-panel" role="tabpanel" hidden>
+          <div class="panel-header">
+            <div>
+              <h3>🎨 Color Simon</h3>
+              <p>Watch the colors light up, then repeat the exact pattern!</p>
+            </div>
+            <div class="stats">
+              <span class="stat-pill">Level: <strong id="simLevel">0</strong></span>
+              <span class="stat-pill">Best: <strong id="simBest">0</strong></span>
+              <button id="simStart" class="action-btn" type="button">▶ Start</button>
+            </div>
+          </div>
+          <div class="simon-board" aria-label="Color Simon pads">
+            <button class="simon-pad pad-red" data-color="red" type="button" aria-label="Red pad"></button>
+            <button class="simon-pad pad-blue" data-color="blue" type="button" aria-label="Blue pad"></button>
+            <button class="simon-pad pad-yellow" data-color="yellow" type="button" aria-label="Yellow pad"></button>
+            <button class="simon-pad pad-green" data-color="green" type="button" aria-label="Green pad"></button>
+          </div>
+          <p id="simMsg" class="game-msg" aria-live="polite">Press Start to play!</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="rules" class="rules-section">
+      <div class="container">
+        <h2 class="section-title">Playground Golden Rules</h2>
+        <div class="rules-grid">
+          <div class="rule-card">
+            <span class="rule-emoji">🤝</span>
+            <h3>Be Kind &amp; Share</h3>
+            <p>Take turns on the swings and cheer on your friends!</p>
+          </div>
+          <div class="rule-card">
+            <span class="rule-emoji">👟</span>
+            <h3>Play Safe</h3>
+            <p>Watch your step when hopping, running, and jumping.</p>
+          </div>
+          <div class="rule-card">
+            <span class="rule-emoji">💧</span>
+            <h3>Stay Hydrated</h3>
+            <p>Drink plenty of water between big playground adventures.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Made with 💛 for kids everywhere — SunnyPark Playground Games</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
